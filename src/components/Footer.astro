@@ -1,0 +1,114 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      
+    </div>
+
+    <div class="footer-col">
+      <h3>Secciones</h3>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#vitrina">Piezas</a></li>
+        <li><a href="#acerca">Enfoque</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Selección</h3>
+      <ul>
+        <li>Saturno — Rauw Alejandro</li>
+        <li>Call of Duty: Black Ops III</li>
+        <li>Boxeo</li>
+        <li>Aston Martin AMB 001</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {currentYear} Vault Showcase • Astro + VS Code</p>
+    <a href="#inicio" class="back-top">Subir ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    background: #090b0f;
+    padding-top: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .logo {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+  }
+
+  .desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 34ch;
+  }
+
+  code {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.12rem 0.38rem;
+    border-radius: 6px;
+    font-size: 0.85em;
+  }
+
+  .footer-col h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .footer-col a {
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 1.15rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .back-top {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

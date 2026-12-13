@@ -1,0 +1,233 @@
+<div id="item-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+
+  <div class="modal-dialog">
+    <button type="button" class="close-btn" data-close-modal aria-label="Cerrar ventana">
+      ✕
+    </button>
+
+    <div class="modal-media">
+      <img id="modal-image" src="" alt="" />
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-meta">
+        <span id="modal-category" class="badge"></span>
+        <span id="modal-year" class="year"></span>
+      </div>
+
+      <h2 id="modal-title"></h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+
+      <p id="modal-summary" class="modal-text"></p>
+      <p id="modal-extra" class="modal-extra"></p>
+
+      <ul id="modal-specs" class="specs-list"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('item-modal') as HTMLElement | null;
+  const modalImage = document.getElementById('modal-image') as HTMLImageElement | null;
+  const modalCategory = document.getElementById('modal-category');
+  const modalYear = document.getElementById('modal-year');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSubtitle = document.getElementById('modal-subtitle');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalExtra = document.getElementById('modal-extra');
+  const modalSpecs = document.getElementById('modal-specs');
+
+  let lastFocusedElement: HTMLElement | null = null;
+
+  function openModal(card: HTMLElement) {
+    if (!modal) return;
+    lastFocusedElement = card;
+
+    const title = card.dataset.title || '';
+    const subtitle = card.dataset.subtitle || '';
+    const category = card.dataset.category || '';
+    const year = card.dataset.year || '';
+    const image = card.dataset.image || '';
+    const summary = card.dataset.summary || '';
+    const extra = card.dataset.extra || '';
+    const specsRaw = card.dataset.specs || '[]';
+
+    if (modalImage) {
+      modalImage.src = image;
+      modalImage.alt = title;
+    }
+    if (modalCategory) modalCategory.textContent = category;
+    if (modalYear) modalYear.textContent = year;
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalSubtitle) modalSubtitle.textContent = subtitle;
+    if (modalSummary) modalSummary.textContent = summary;
+    if (modalExtra) modalExtra.textContent = extra;
+
+    if (modalSpecs) {
+      modalSpecs.innerHTML = '';
+      try {
+        const specs: string[] = JSON.parse(specsRaw);
+        specs.forEach((spec) => {
+          const li = document.createElement('li');
+          li.textContent = spec;
+          modalSpecs.appendChild(li);
+        });
+      } catch {
+        modalSpecs.innerHTML = '';
+      }
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    lastFocusedElement?.focus();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-open-item]').forEach((card) => {
+    card.addEventListener('click', () => openModal(card));
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+<style>
+  .modal[hidden] {
+    display: none;
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(680px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(12, 14, 19, 0.85);
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .close-btn:hover {
+    background: var(--accent);
+    color: #0c0e13;
+    border-color: transparent;
+  }
+
+  .modal-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0e1117;
+  }
+
+  .modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .modal-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  .badge {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .year {
+    color: var(--muted);
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  .modal-subtitle {
+    color: var(--accent);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .modal-text {
+    color: var(--text);
+    font-size: 0.96rem;
+  }
+
+  .modal-extra {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .specs-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .specs-list li {
+    font-size: 0.8rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+  }
+</style>

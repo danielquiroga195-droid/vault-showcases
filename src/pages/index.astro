@@ -1,11 +1,166 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import ItemCard from '../components/ItemCard.astro';
+import ItemModal from '../components/ItemModal.astro';
+import Footer from '../components/Footer.astro';
+import { vaultItems } from '../data/items';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Vault // 04 — Saturno, BO3, Boxeo y AMB 001">
+  <Navbar />
+
+  <section id="inicio" class="hero">
+    <div class="container">
+      <p class="eyebrow">VITRINA PERSONAL</p>
+      <h1>Música, gaming, ring y asfalto.</h1>
+      <p class="subtitle">
+        Haz clic en cualquiera de las 4 piezas para ver más información, fichas y notas.
+      </p>
+      <div class="hero-actions">
+        <a href="#vitrina" class="btn-primary">Explorar piezas</a>
+        <a href="#acerca" class="btn-secondary">Ver enfoque</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="vitrina" class="container section">
+    <div class="section-head">
+      <h2>Piezas seleccionadas</h2>
+      <span>4 elementos</span>
+    </div>
+
+    <div class="grid">
+      {vaultItems.map((item) => <ItemCard item={item} />)}
+    </div>
+  </main>
+
+  <section id="acerca" class="container section about-box">
+    <div>
+      <p class="eyebrow">ENFOQUE</p>
+      <h2>Un proyecto modular y fácil de editar</h2>
+      <p class="subtitle">
+        Si quieres sumar más cosas en el futuro, solo agregas la foto a <code>public/img/</code> y un nuevo objeto dentro de <code>src/data/items.ts</code>.
+      </p>
+    </div>
+  </section>
+
+  <ItemModal />
+  <Footer />
+</BaseLayout>
+
+<style>
+  .container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+  }
+
+  .hero {
+    padding: 4.2rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.65rem;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    line-height: 1.12;
+    margin-bottom: 0.85rem;
+    max-width: 18ch;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    max-width: 60ch;
+    font-size: 1rem;
+  }
+
+  code {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.15rem 0.42rem;
+    border-radius: 6px;
+    font-size: 0.88em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.65rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0d12;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .section {
+    padding: 3.2rem 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.5rem;
+  }
+
+  .section-head span {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .about-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+  }
+
+  .about-box h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.5rem;
+  }
+</style>
