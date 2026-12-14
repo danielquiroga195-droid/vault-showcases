@@ -1,51 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
-import ItemCard from '../components/ItemCard.astro';
-import ItemModal from '../components/ItemModal.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import { vaultItems } from '../data/items';
 ---
 
-<BaseLayout title="Vault // 04 — Saturno, BO3, Boxeo y AMB 001">
+<BaseLayout title="Piezas — Vault // 04">
   <Navbar />
 
-  <section id="inicio" class="hero">
-    <div class="container">
-      <p class="eyebrow">VITRINA PERSONAL</p>
-      <h1>Música, gaming, ring y asfalto.</h1>
+  <main class="container page-main">
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Piezas' },
+      ]}
+    />
+
+    <header class="page-header">
+      <p class="eyebrow">CATÁLOGO DE RUTAS</p>
+      <h1>Todas las piezas</h1>
       <p class="subtitle">
-        Haz clic en cualquiera de las 4 piezas para ver más información, fichas y notas.
+        Entra a cualquier tarjeta para abrir su ruta dedicada con migas de pan y ficha completa.
       </p>
-      <div class="hero-actions">
-        <a href="#vitrina" class="btn-primary">Explorar piezas</a>
-        <a href="#acerca" class="btn-secondary">Ver enfoque</a>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <main id="vitrina" class="container section">
-    <div class="section-head">
-      <h2>Piezas seleccionadas</h2>
-      <span>4 elementos</span>
-    </div>
-
-    <div class="grid">
-      {vaultItems.map((item) => <ItemCard item={item} />)}
-    </div>
+    <section class="grid" aria-label="Listado de piezas">
+      {
+        vaultItems.map((item) => (
+          <a href={`/piezas/${item.id}`} class="card">
+            <div class="media">
+              <img src={item.image} alt={item.title} loading="lazy" />
+            </div>
+            <div class="content">
+              <div class="meta">
+                <span class="badge">{item.category}</span>
+                <span class="year">{item.year}</span>
+              </div>
+              <h2>{item.title}</h2>
+              <p class="subtitle-card">{item.subtitle}</p>
+              <p class="summary">{item.summary}</p>
+              <span class="link-cta">Abrir ruta →</span>
+            </div>
+          </a>
+        ))
+      }
+    </section>
   </main>
 
-  <section id="acerca" class="container section about-box">
-    <div>
-      <p class="eyebrow">ENFOQUE</p>
-      <h2>Un proyecto modular y fácil de editar</h2>
-      <p class="subtitle">
-        Si quieres sumar más cosas en el futuro, solo agregas la foto a <code>public/img/</code> y un nuevo objeto dentro de <code>src/data/items.ts</code>.
-      </p>
-    </div>
-  </section>
-
-  <ItemModal />
   <Footer />
 </BaseLayout>
 
@@ -55,9 +57,8 @@ import { vaultItems } from '../data/items';
     margin: 0 auto;
   }
 
-  .hero {
-    padding: 4.2rem 0 3rem;
-    border-bottom: 1px solid var(--border);
+  .page-main {
+    padding: 2.5rem 0 4rem;
   }
 
   .eyebrow {
@@ -65,85 +66,21 @@ import { vaultItems } from '../data/items';
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
   }
 
   h1 {
-    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-    line-height: 1.12;
-    margin-bottom: 0.85rem;
-    max-width: 18ch;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.6rem;
   }
 
   .subtitle {
     color: var(--muted);
-    max-width: 60ch;
-    font-size: 1rem;
-  }
-
-  code {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.08);
-    padding: 0.15rem 0.42rem;
-    border-radius: 6px;
-    font-size: 0.88em;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 1.5rem;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    padding: 0.65rem 1.15rem;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0b0d12;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-  }
-
-  .btn-secondary {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .section {
-    padding: 3.2rem 0;
-  }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .section-head h2 {
-    font-size: 1.5rem;
-  }
-
-  .section-head span {
-    color: var(--muted);
-    font-size: 0.88rem;
+    max-width: 58ch;
   }
 
   .grid {
@@ -152,15 +89,79 @@ import { vaultItems } from '../data/items';
     gap: 1.4rem;
   }
 
-  .about-box {
+  .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .about-box h2 {
-    font-size: 1.45rem;
-    margin-bottom: 0.5rem;
+  .card:hover {
+    transform: translateY(-3px);
+    background: var(--surface-elevated);
+    border-color: rgba(124, 156, 255, 0.45);
+  }
+
+  .media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #10131a;
+  }
+
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+  }
+
+  .badge {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .year {
+    color: var(--muted);
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  .subtitle-card {
+    color: var(--accent);
+    font-size: 0.84rem;
+  }
+
+  .summary {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .link-cta {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
   }
 </style>

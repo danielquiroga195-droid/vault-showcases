@@ -1,0 +1,74 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Migas de pan">
+  <ol>
+    {
+      items.map((crumb, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li>
+            {crumb.href && !isLast ? (
+              <a href={crumb.href}>{crumb.label}</a>
+            ) : (
+              <span aria-current={isLast ? 'page' : undefined}>{crumb.label}</span>
+            )}
+            {!isLast && <span class="sep" aria-hidden="true">/</span>}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    margin-bottom: 1.5rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .breadcrumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent);
+    transition: opacity 0.18s ease;
+  }
+
+  .breadcrumbs a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .breadcrumbs span[aria-current='page'] {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .sep {
+    color: rgba(255, 255, 255, 0.28);
+  }
+</style>
