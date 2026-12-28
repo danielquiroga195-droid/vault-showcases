@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/Footer.astro';
+import { vaultItems, getCategories, slugifyCategory } from '../data/items';
+
+const categories = getCategories();
+---
+
+<BaseLayout title="Mapa del sitio — Vault // 04">
+  <Navbar />
+
+  <main class="container page-main">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Mapa del sitio' }]} />
+
+    <header class="header">
+      <p class="eyebrow">ARQUITECTURA</p>
+      <h1>Mapa del sitio</h1>
+      <p class="muted">Ubicación de rutas principales, categorías y fichas de piezas.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Páginas principales</h2>
+      <div class="links">
+        <a href="/">Inicio</a>
+        <a href="/piezas">Todas las piezas</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Categorías y piezas</h2>
+      <div class="cat-grid">
+        {
+          categories.map((cat) => {
+            const list = vaultItems.filter((i) => slugifyCategory(i.category) === cat.slug);
+            return (
+              <article class="cat-card">
+                <h3>
+                  <a href={`/categorias/${cat.slug}`}>{cat.name}</a>
+                  <span>{list.length}</span>
+                </h3>
+                <ul>
+                  {list.map((item) => (
+                    <li>
+                      <a href={`/piezas/${item.id}`}>{item.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+  }
+
+  .page-main {
+    padding: 2.5rem 0 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .panel h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .links a {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .cat-card h3 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+  }
+
+  .cat-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .cat-card a:hover {
+    text-decoration: underline;
+  }
+</style>

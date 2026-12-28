@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Contacto — Vault // 04">
+  <Navbar />
+
+  <main class="container page-main">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Contacto' }]} />
+
+    <div class="contact-grid">
+      <div class="principal">
+        <section class="card">
+          <h2>Escríbenos</h2>
+          <form class="form" action="#" method="post">
+            <label>
+              Nombre
+              <input type="text" name="nombre" required placeholder="Tu nombre" />
+            </label>
+            <label>
+              Correo
+              <input type="email" name="correo" required placeholder="correo@ejemplo.com" />
+            </label>
+            <label>
+              Mensaje
+              <textarea name="mensaje" rows="4" required placeholder="Escribe tu mensaje..."></textarea>
+            </label>
+            <button type="submit">Enviar</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Preguntas frecuentes</h2>
+          <p class="muted">¿Cómo se abren las fichas? Desde el menú Piezas o desde cada tarjeta.</p>
+        </section>
+      </div>
+
+      <aside class="card lateral">
+        <h2>Información</h2>
+        <p class="muted">Horario: Lun–Vie 09:00–18:00</p>
+        <p class="muted">Ubicación: Cuenca, Ecuador</p>
+      </aside>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+  }
+
+  .page-main {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: 'principal lateral';
+    gap: 1.35rem;
+    align-items: start;
+  }
+
+  .principal {
+    grid-area: principal;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .lateral {
+    grid-area: lateral;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.35rem;
+  }
+
+  .card h2 {
+    margin-bottom: 0.85rem;
+    font-size: 1.2rem;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  input,
+  textarea {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    color: var(--text);
+  }
+
+  button[type='submit'] {
+    align-self: flex-start;
+    background: var(--accent);
+    color: #0c0e13;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'principal'
+        'lateral';
+    }
+  }
+</style>

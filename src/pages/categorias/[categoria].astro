@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Footer from '../../components/Footer.astro';
+import { vaultItems, getCategories, slugifyCategory } from '../../data/items';
+
+export function getStaticPaths() {
+  return getCategories().map((cat) => ({
+    params: { categoria: cat.slug },
+    props: { categoryName: cat.name, categorySlug: cat.slug },
+  }));
+}
+
+const { categoryName, categorySlug } = Astro.props;
+const items = vaultItems.filter((item) => slugifyCategory(item.category) === categorySlug);
+---
+
+<BaseLayout title={`${categoryName} — Vault // 04`}>
+  <Navbar />
+
+  <main class="container page-main">
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Piezas', href: '/piezas' },
+        { label: categoryName },
+      ]}
+    />
+
+    <h1>{categoryName}</h1>
+
+    <section class="grid">
+      {
+        items.map((item) => (
+          <a href={`/piezas/${item.id}`} class="card">
+            <img src={item.image} alt={item.title} />
+            <div class="body">
+              <h2>{item.title}</h2>
+              <p>{item.subtitle}</p>
+            </div>
+          </a>
+        ))
+      }
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+  }
+
+  .page-main {
+    padding: 2.5rem 0 4rem;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .body {
+    padding: 1rem;
+  }
+
+  .body p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+  }
+</style>

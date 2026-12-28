@@ -1,0 +1,93 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string; // Opcional en el último elemento (página actual)
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+
+// Schema.org JSON-LD para SEO (opcional pero recomendado)
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.href ? { item: `${siteUrl}${item.href}` } : {}),
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb" class:list={['breadcrumbs', className]}>
+  <ol class="breadcrumbs__list">
+    {items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      return (
+        <li class="breadcrumbs__item">
+          {item.href && !isLast ? (
+            <a href={item.href} class="breadcrumbs__link">
+              {item.label}
+            </a>
+          ) : (
+            <span aria-current="page" class="breadcrumbs__current">
+              {item.label}
+            </span>
+          )}
+          {!isLast && (
+            <span aria-hidden="true" class="breadcrumbs__separator">
+              /
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .breadcrumbs__link {
+    color: inherit;
+    opacity: 0.75;
+    text-decoration: none;
+  }
+
+  .breadcrumbs__link:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .breadcrumbs__current {
+    font-weight: 600;
+  }
+
+  .breadcrumbs__separator {
+    opacity: 0.5;
+    user-select: none;
+  }
+</style>

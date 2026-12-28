@@ -64,3 +64,25 @@ export const vaultItems: VaultItem[] = [
     specs: ['Colaboración: Aston Martin x Brough Superior', 'Chasis: Fibra de carbono', 'Producción: Edición limitada'],
   },
 ];
+export function slugifyCategory(category: string): string {
+  return category
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+export function getCategories() {
+  const map = new Map<string, { name: string; slug: string; count: number }>();
+  for (const item of vaultItems) {
+    const slug = slugifyCategory(item.category);
+    const current = map.get(slug);
+    if (current) {
+      current.count += 1;
+    } else {
+      map.set(slug, { name: item.category, slug, count: 1 });
+    }
+  }
+  return Array.from(map.values());
+}
