@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Footer from '../../components/Footer.astro';
+import { vaultItems, type VaultItem } from '../../data/items';
+
+export function getStaticPaths() {
+  return vaultItems.map((item, index) => {
+    const prevItem = vaultItems[(index - 1 + vaultItems.length) % vaultItems.length];
+    const nextItem = vaultItems[(index + 1) % vaultItems.length];
+
+    return {
+      params: { id: item.id },
+      props: { item, prevItem, nextItem },
+    };
+  });
+}
+
+interface Props {
+  item: VaultItem;
+  prevItem: VaultItem;
+  nextItem: VaultItem;
+}
+
+const { item, prevItem, nextItem } = Astro.props;
+---
+
+<BaseLayout title={`${item.title} — Vault // 04`} description={item.summary}>
+  <Navbar />
+
+  <main class="container detail-main">
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Piezas', href: '/piezas' },
+        { label: item.title },
+      ]}
+    />
+
+    <article class="detail-card">
+      <div class="detail-media">
+        <img src={item.image} alt={item.title} />
+      </div>
+
+      <div class="detail-body">
+        <div class="meta">
+          <span class="badge">{item.category}</span>
+          <span class="year">{item.year}</span>
+        </div>
+
+        <h1>{item.title}</h1>
+        <p class="subtitle">{item.subtitle}</p>
+        <p class="summary">{item.summary}</p>
+        <p class="extra">{item.extraInfo}</p>
+
+        <ul class="specs">
+          {item.specs.map((spec) => <li>{spec}</li>)}
+        </ul>
+
+        <div class="pager">
+          <a href={`/piezas/${prevItem.id}`} class="pager-link">← {prevItem.title}</a>
+          <a href={`/piezas/${nextItem.id}`} class="pager-link">{nextItem.title} →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .container {
+    width: min(1040px, 92%);
+    margin: 0 auto;
+  }
+
+  .detail-main {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .detail-media {
+    aspect-ratio: 16 / 9;
+    max-height: 460px;
+    width: 100%;
+    overflow: hidden;
+    background: #0e1117;
+  }
+
+  .detail-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  .badge {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .year {
+    color: var(--muted);
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .subtitle {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .summary {
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .extra {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .specs {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+
+  .specs li {
+    font-size: 0.82rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .pager-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .pager-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
